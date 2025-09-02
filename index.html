@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Dla Oli ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+      text-align: center;
+      color: #d63384;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 3rem;
+      text-shadow: 2px 2px #ffb6c1;
+    }
+
+    .question {
+      margin-top: 80px;
+      font-size: 2rem;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background-color: #ffccd5;
+      color: #d63384;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      from {transform: translateY(-10vh);}
+      to {transform: translateY(110vh);}
+    }
+  </style>
+</head>
+<body>
+  <h1>Kocham Cię słoneczko nad życie ❤️🌞</h1>
+
+  <div class="question">Czy pójdziesz ze mną na randkę? 🥰</div>
+  <div class="buttons">
+    <button class="yes" onclick="answer('tak')">Tak! ❤️</button>
+    <button class="no" onclick="answer('nie')">Nie 😢</button>
+  </div>
+
+  <div id="response" style="margin-top:40px; font-size:1.5rem;"></div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    function answer(choice) {
+      const response = document.getElementById('response');
+      if (choice === 'tak') {
+        response.innerHTML = "Juhuuu! Już się nie mogę doczekać! 💕🥳";
+      } else {
+        response.innerHTML = "Oj, może zmienisz zdanie... 😘";
+      }
+    }
+
+    // animacja serduszek
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
